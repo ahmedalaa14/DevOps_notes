@@ -104,6 +104,7 @@
 - `hostname -i` — Displays local IP address  
 - `wget file_name` — Downloads a file from an online source  
 - `netstat -lntp` — Displays all active listening ports  
+- `netstat`  — Display network connections, routing tables, and network interface statistics.
 
 ---
 
