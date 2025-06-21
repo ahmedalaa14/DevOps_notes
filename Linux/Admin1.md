@@ -4,7 +4,7 @@
 
 # File System
 
-https://github.com/ahmedalaa14/DevOps_notes/blob/main/Images/File%20System.png
+![File System](../Images/FileSystem.png)
 
 > /  --> root file system
 > root --> > The home directory of the all powerful root user
