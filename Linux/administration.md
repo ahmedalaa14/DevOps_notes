@@ -24,3 +24,50 @@
 - boot --> for kernel and boot loader
 - lib --> to access file system
 
+# Users and Groups
+
+- Root User Has ID = 0 (Super User) 
+- Regular Users The IDs starts from 1000
+- System Users Have IDs between 1 - 999 (System users are accounts created by the system for running services and processes, not for human login. Examples include `daemon`, `bin`, `sys`, `www-data`, etc.)
+
+- The informations about any user are saved in `/etc/passwd`
+- The informations about any user password are saved in `/etc/shadow`
+- The informations about any group are saved in `/etc/group`
+- The informations about any group password are saved in `/etc/gshadow`
+
+
+- to create new user 
+``` 
+useradd user 
+```
+
+- the user still passive till we create password to it
+```
+passwd user 
+```
+
+- to create new group 
+```
+groupadd groupname
+```
+
+
+- To change the primary group of user 
+```
+ useradd -g groupname username
+```
+
+- To add user to more than group 
+```
+usermod -G groupname username
+```
+
+- To add user to more than secondary group 
+```
+usermod -a -G groupname username
+```
+
+- To delete any user 
+```
+userdel -r 
+```
