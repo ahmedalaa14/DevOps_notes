@@ -23,3 +23,4 @@
 - srv --> like opt
 - boot --> for kernel and boot loader
 - lib --> to access file system
+
