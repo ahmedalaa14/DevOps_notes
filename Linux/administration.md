@@ -72,3 +72,7 @@ usermod -a -G groupname username
 userdel -r 
 ```
 
+- notes for permisssions numeric method ( read -> 4  ,  write -> 2  , excute -> 1)
+> Defualt permissions for file is 666  
+> Defualt permissions for directory is 777
+
