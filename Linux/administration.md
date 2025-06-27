@@ -151,3 +151,74 @@ chmod 755 file1 = chmod u+rwx,go=rx file1
 
 - we represent input by < | 0< & output > | 1> & error 2>
 - if we use one sympol > or < we overwrite the previous saves so to compine between more than one we use two symopol << for input or >> for output                       
+
+## Inodes & Filesystem
+### Anatomy of a Disk
+
+>Hard disks can be subdivided into partitions, essentially making multiple block devices. Recall such examples as, /dev/sda1 and /dev/sda2, /dev/sda is the whole disk, but /dev/sda1 is the first partition on that disk. Partitions are extremely useful for separating data and if you need a certain filesystem, you can easily create a partition instead of making the entire disk one filesystem type.
+
+**Partition Table**
+
+>Every disk will have a partition table, this table tells the system how the disk is partitioned. This table tells you where partitions begin and end, which partitions are bootable, what sectors of the disk are allocated to what partition, etc. There are two main partition table schemes used, Master Boot Record (MBR) and GUID Partition Table (GPT).
+
+**Partition**
+
+>Disks are comprised of partitions that help us organize our data. You can have multiple partitions on a disk and they can't overlap each other. If there is space that is not allocated to a partition, then it is known as free space. The types of partitions depend on your partition table.
+
+### Filesystem Types
+
+>There are many different filesystem implementations available. Some are faster than others, some support larger capacity storage and others only work on smaller capacity storage. Different filesystems have different ways of organizing their data and we'll go into detail about what types of filesystems there are. Since there are so many different implementations available, applications need a way to deal with the different operations. So there is something called the Virtual File System (VFS) abstraction layer. It is a layer between applications and the different filesystem types, so no matter what filesystem you have, your applications will be able to work with it.
+>You can have many filesystem on your disks, depending on how they are partitioned.
+
+**Common Desktop Filesystem Types**
+
+>-   ext4 - This is the most current version of the native Linux filesystems. It is compatible with the older ext2 and ext3 versions. It supports disk volumes up to 1 exabyte and file sizes up to 16 terabytes and much more. It is the standard choice for Linux filesystems.
+>-   Btrfs - "Better or Butter FS" it is a new filesystem for Linux that comes with snapshots, incremental backups, performance increase and much more. It is widely available, but not quite stable and compatible yet.
+>-   XFS - High performance journaling file system, great for a system with large files such as a media server.
+>-   NTFS and FAT - Windows filesystems
+>-   HFS+ - Macintosh filesystem
+
+**What is an inode?**
+
+>An inode (index node) is an entry in this table and there is one for every file. It describes everything about the file, such as:
+
+-   File type - regular file, directory, character device, etc
+-   Owner
+-   Group
+-   Access permissions
+-   Timestamps - mtime (time of last file modification), ctime (time of last attribute change), atime (time of last access)
+-   Number of hardlinks to the file
+-   Size of the file
+-   Number of blocks allocated to the file
+-   Pointers to the data blocks of the file - most important!
+
+>Basically inodes store everything about the file, except the filename and the file itself!
+
+
+
+**When are inodes created?**
+
+>When a filesystem is created, space for inodes is allocated as well. There are algorithms that take place to determine how much inode space you need depending on the volume of the disk and more.
+
+**Soft Link (Symbolic Link) vs Hard Link**
+
+- **Soft Link (Symbolic Link):**
+  - A soft link is like a shortcut or reference to another file.
+  - It points to the filename, not the actual data on disk.
+  - If the original file is deleted, the soft link becomes broken (dangling link).
+  - Can link to directories as well as files.
+  - Created with: `ln -s target link_name`
+
+- **Hard Link:**
+  - A hard link is an additional directory entry for an existing file.
+  - Both the original file and the hard link point to the same inode (same data on disk).
+  - If the original file is deleted, the data remains accessible through the hard link.
+  - Cannot link to directories (to prevent loops) and cannot span different filesystems.
+  - Created with: `ln target link_name`
+
+> **Note:**  
+> - Use `ls -li` to see inode numbers and distinguish between hard and soft links.  
+> - The number of hard links to a file is shown in the link count column of `ls -l`.
+
+
+## Process management
