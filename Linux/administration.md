@@ -222,3 +222,88 @@ chmod 755 file1 = chmod u+rwx,go=rx file1
 
 
 ## Process management
+
+- to list the current running  process from the current terminal
+```
+ps 
+```
+
+- to list the current running process from all terminal
+```
+ps a
+```
+
+- to list the all running process from all terminal 
+```
+ps aux
+```
+-
+to stop any process
+ ```
+kill process ID
+```
+
+- to list all signals can be send
+```
+kill -l
+```
+
+- to list PID & PPID 
+```
+ps -ef 
+```
+
+- to list processes as a tree
+```
+pstree
+```
+
+- to search process ID by it's name
+```
+pgrep processName
+```
+
+- to kill by using process name 
+```
+pkill process name
+```
+
+- to run an application from terminal as a background process
+```
+applicationName &
+```
+
+- to list applications running on background 
+```
+jops
+```
+`
+- to return the process to the shell | full ground 
+```
+fg %ProcessNumber 
+```
+
+- to pause any process 
+```
+Ctrl + Z
+```
+
+- to return the process to the background first pause it 
+```
+bg %ProcessNumber
+```
+
+- to show the real time to a process 
+```
+top --> we can kill process from it by writing k and enter it's parameters
+```
+
+- Nice value determine the periority of the process from 19 (lowest) to -20 (highest)
+  it's Normal value is 0 & to assign the periority
+```
+nice -n periorityValue processName
+```
+
+- to change the periority of a working process 
+```
+renice -n periorityValue processID
