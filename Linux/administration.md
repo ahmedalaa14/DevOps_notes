@@ -307,3 +307,5 @@ nice -n periorityValue processName
 - to change the periority of a working process 
 ```
 renice -n periorityValue processID
+
+```
