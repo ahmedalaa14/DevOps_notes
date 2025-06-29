@@ -323,3 +323,132 @@ renice -n periorityValue processID
 - `wget file_name` — Downloads a file from an online source
 - `netstat -lntp` — Displays all active listening ports
 - `netstat` — Displays network connections, routing tables, interface statistics, masquerade connections, and multicast memberships
+
+
+## Storage Management
+
+- `lsblk`  
+  Lists information about all available or the specified block devices (disks and partitions).  
+  **Example:**  
+  ```
+  lsblk
+  ```
+
+- `blkid`  
+  Prints block device attributes, such as filesystem type and UUID.  
+  **Example:**  
+  ```
+  blkid
+  ```
+
+- `df -h`  
+  Shows disk space usage of all mounted filesystems in human-readable format.  
+  **Example:**  
+  ```
+  df -h
+  ```
+
+- `df -i`  
+  Displays inode usage for all mounted filesystems.  
+  **Example:**  
+  ```
+  df -i
+  ```
+
+- `du -sh /path/to/dir`  
+  Shows the total disk usage of a directory in human-readable format.  
+  **Example:**  
+  ```
+  du -sh /var/log
+  ```
+
+- `fdisk -l`  
+  Lists all partitions and details on all disks. Used for MBR partition tables.  
+  **Example:**  
+  ```
+  sudo fdisk -l
+  ```
+
+- `parted -l`  
+  Lists all partitions and details, supports GPT and MBR.  
+  **Example:**  
+  ```
+  sudo parted -l
+  ```
+
+- `mkfs`  
+  Creates a filesystem on a device or partition.  
+  **Example:**  
+  ```
+  sudo mkfs.ext4 /dev/sdb1
+  ```
+
+- `tune2fs`  
+  Adjusts tunable filesystem parameters on ext2/ext3/ext4 filesystems.  
+  **Example:**  
+  ```
+  sudo tune2fs -l /dev/sda1
+  ```
+
+- `mount device-path mount-point`  
+  Mounts a device or partition to a directory.  
+  **Example:**  
+  ```
+  sudo mount /dev/sdb1 /mnt/data
+  ```
+
+- `umount mount-point`  
+  Unmounts a mounted filesystem.  
+  **Example:**  
+  ```
+  sudo umount /mnt/data
+  ```
+
+- `findmnt`  
+  Displays a tree of mounted filesystems or finds a filesystem.  
+  **Example:**  
+  ```
+  findmnt
+  ```
+
+- `ls -lh`  
+  Lists files and directories with human-readable sizes.  
+  **Example:**  
+  ```
+  ls -lh /var
+  ```
+
+- `swapoff -a` / `swapon -a`  
+  Disables/enables all swap devices and files.  
+  **Example:**  
+  ```
+  sudo swapon -a
+  sudo swapoff -a
+  ```
+
+- `mkswap`  
+  Sets up a Linux swap area on a device or file.  
+  **Example:**  
+  ```
+  sudo mkswap /dev/sdb2
+  ```
+
+- `resize2fs`  
+  Resizes ext2/ext3/ext4 filesystems.  
+  **Example:**  
+  ```
+  sudo resize2fs /dev/sda1
+  ```
+
+- `dd`  
+  Copies and converts files, often used for disk cloning or creating bootable USBs.  
+  **Example:**  
+  ```
+  sudo dd if=/dev/sda of=/dev/sdb bs=4M status=progress
+  ```
+
+**Notes:**
+- Always back up data before modifying partitions or filesystems.
+- Use `lsblk` and `blkid` to identify devices before formatting or mounting.
+- Mount points must exist as directories before mounting.
+- Unmount devices before removing them to avoid data loss.
