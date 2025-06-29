@@ -309,3 +309,17 @@ nice -n periorityValue processName
 renice -n periorityValue processID
 
 ```
+## Networking
+
+- `ip addr show` — Displays IP addresses and all the network interfaces
+- `ip address add 192.168.0.1/24 dev eth0` — Assigns IP address 192.168.0.1 to interface eth0
+- `ifconfig` — Displays IP addresses of all network interfaces
+- `ping host` — Sends an ICMP echo request to test connectivity to a server or PC
+- `whois domain` — Retrieves information about a domain name
+- `dig domain` — Retrieves DNS information about the domain
+- `dig -x host` — Performs reverse DNS lookup on a domain or IP
+- `host google.com` — Performs an IP lookup for the domain name
+- `hostname -i` — Displays local IP address
+- `wget file_name` — Downloads a file from an online source
+- `netstat -lntp` — Displays all active listening ports
+- `netstat` — Displays network connections, routing tables, interface statistics, masquerade connections, and multicast memberships
