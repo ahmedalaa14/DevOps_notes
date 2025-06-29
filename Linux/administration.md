@@ -472,7 +472,6 @@ The -h flag shows the values in a human-readable format (e.g., MB, GB).cat /proc
 > 7- Systemd calls daemons.
 
 In a simple form ..
-![[Pasted image 20220820192605.png]]
 
 ### **1. BIOS**
 
