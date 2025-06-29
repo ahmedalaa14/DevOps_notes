@@ -447,6 +447,10 @@ renice -n periorityValue processID
   sudo dd if=/dev/sda of=/dev/sdb bs=4M status=progress
   ```
 
+- `free -h `  free displays the total, used, and free memory (RAM and swap) in the system.
+The -h flag shows the values in a human-readable format (e.g., MB, GB).cat /proc/meminfo
+- or `cat /proc/meminfo`
+
 **Notes:**
 - Always back up data before modifying partitions or filesystems.
 - Use `lsblk` and `blkid` to identify devices before formatting or mounting.
