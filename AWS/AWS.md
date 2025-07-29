@@ -365,9 +365,311 @@
 
 ---
 
-**Exam Tips:**
-- Understand the shared responsibility model
-- Know when to use each service and pricing model
-- Practice designing resilient architectures
-- Understand the Well-Architected Framework principles
-- Familiarize yourself with service limits and constraints
+*
+## Advanced Compute Services
+
+### AWS Batch
+- **Batch Computing:** Run batch jobs at scale
+- **Job Queues:** Manage job execution order
+- **Compute Environments:** Managed or unmanaged resources
+- **Use Cases:** Scientific computing, financial modeling, rendering
+
+### AWS Outposts
+- **Hybrid Cloud:** AWS infrastructure on-premises
+- **Consistent Experience:** Same AWS APIs and tools
+- **Use Cases:** Data residency, low latency, local processing
+
+### AWS Wavelength
+- **5G Edge Computing:** Ultra-low latency applications
+- **Mobile Edge Computing:** Deploy at telecom provider locations
+- **Use Cases:** AR/VR, autonomous vehicles, real-time gaming
+
+---
+
+## Advanced Storage Solutions
+
+### Amazon FSx
+- **High-Performance File Systems:**
+  - FSx for Windows File Server: SMB-based
+  - FSx for Lustre: High-performance computing
+  - FSx for NetApp ONTAP: Enterprise features
+  - FSx for OpenZFS: Linux-based workloads
+
+### AWS Backup
+- **Centralized Backup:** Cross-service backup solution
+- **Backup Plans:** Policy-based backup automation
+- **Vault Lock:** Immutable backups for compliance
+
+### S3 Advanced Features
+- **S3 Transfer Acceleration:** Global upload optimization
+- **S3 Select:** Query data without retrieving entire objects
+- **S3 Event Notifications:** Trigger actions on object events
+- **S3 Cross-Region Replication:** Automatic data replication
+- **S3 Intelligent Tiering:** Automatic cost optimization
+
+---
+
+## Advanced Database Solutions
+
+### Amazon DocumentDB
+- **MongoDB-compatible:** Document database service
+- **Fully Managed:** Automated backups, patching, scaling
+- **Use Cases:** Content management, user profiles, real-time personalization
+
+### Amazon Neptune
+- **Graph Database:** Relationships and connections
+- **Query Languages:** Gremlin, SPARQL
+- **Use Cases:** Social networks, recommendation engines, fraud detection
+
+### Amazon Timestream
+- **Time Series Database:** IoT and operational data
+- **Built-in Analytics:** Time-based queries and functions
+- **Use Cases:** IoT monitoring, application metrics, industrial telemetry
+
+### Amazon QLDB
+- **Ledger Database:** Immutable transaction log
+- **Cryptographically Verifiable:** Tamper-evident
+- **Use Cases:** Financial records, supply chain, regulatory compliance
+
+---
+
+## Advanced Networking
+
+### AWS PrivateLink
+- **Private Connectivity:** Access services without internet
+- **VPC Endpoints:** Interface and Gateway endpoints
+- **Service Providers:** Expose services to other VPCs
+
+### AWS Global Accelerator
+- **Network Performance:** Improve global application performance
+- **Anycast IP:** Route traffic to optimal endpoints
+- **Health Checks:** Automatic failover
+
+### AWS App Mesh
+- **Service Mesh:** Microservices communication
+- **Traffic Management:** Routing, monitoring, security
+- **Observability:** Distributed tracing and metrics
+
+### Network Security
+- **Security Groups:** Instance-level firewall (stateful)
+- **NACLs:** Subnet-level firewall (stateless)
+- **AWS Network Firewall:** Advanced threat protection
+- **VPC Flow Logs:** Network traffic monitoring
+
+---
+
+## Serverless Architecture
+
+### AWS SAM (Serverless Application Model)
+- **Infrastructure as Code:** CloudFormation extension
+- **Local Development:** SAM CLI for testing
+- **Deployment:** Simplified serverless deployments
+
+### Lambda Best Practices
+- **Cold Start Optimization:** Minimize initialization time
+- **Memory Configuration:** Balance performance and cost
+- **Environment Variables:** Configuration management
+- **Error Handling:** Dead letter queues and retry logic
+
+### Event-Driven Patterns
+- **Event Sourcing:** Store events as source of truth
+- **CQRS:** Command Query Responsibility Segregation
+- **Saga Pattern:** Distributed transaction management
+
+---
+
+## Container Orchestration Deep Dive
+
+### EKS Advanced Features
+- **EKS Fargate:** Serverless Kubernetes pods
+- **EKS Distro:** Kubernetes distribution
+- **EKS Anywhere:** On-premises Kubernetes
+- **Add-ons:** Cluster management and observability
+
+### ECS Advanced Features
+- **Service Discovery:** DNS-based service discovery
+- **Service Mesh Integration:** App Mesh support
+- **Capacity Providers:** Mix of EC2 and Fargate
+- **Blue/Green Deployments:** Zero-downtime deployments
+
+---
+
+## DevOps and CI/CD
+
+### AWS CodePipeline
+- **Continuous Delivery:** Automated release pipelines
+- **Source Providers:** GitHub, CodeCommit, S3
+- **Build Providers:** CodeBuild, Jenkins, third-party
+- **Deploy Providers:** CodeDeploy, CloudFormation, ECS
+
+### AWS CodeBuild
+- **Managed Build Service:** Compile and test code
+- **Build Environments:** Pre-configured or custom
+- **Build Specifications:** buildspec.yml files
+- **Artifacts:** S3 storage for build outputs
+
+### AWS CodeDeploy
+- **Deployment Service:** Automated application deployments
+- **Deployment Configurations:** Rolling, blue/green, canary
+- **Target Platforms:** EC2, Lambda, ECS, on-premises
+
+### AWS CodeCommit
+- **Git Repositories:** Fully managed source control
+- **Integration:** CodePipeline, CodeBuild integration
+- **Security:** IAM integration, encryption at rest/transit
+
+---
+
+## Infrastructure as Code Advanced
+
+### CloudFormation Advanced
+- **Nested Stacks:** Modular template design
+- **StackSets:** Deploy across multiple accounts/regions
+- **Custom Resources:** Lambda-backed resources
+- **Drift Detection:** Identify manual changes
+
+### AWS CDK (Cloud Development Kit)
+- **Programming Languages:** TypeScript, Python, Java, C#
+- **Constructs:** Reusable cloud components
+- **Apps and Stacks:** Logical grouping of resources
+- **Synthesis:** Generate CloudFormation templates
+
+### Terraform on AWS
+- **State Management:** Remote state in S3
+- **Provider Configuration:** AWS provider settings
+- **Modules:** Reusable infrastructure components
+- **Workspaces:** Environment separation
+
+---
+
+## Observability and Operations
+
+### AWS X-Ray Advanced
+- **Service Map:** Visual application architecture
+- **Trace Analysis:** Performance bottleneck identification
+- **Annotations and Metadata:** Custom trace data
+- **Sampling Rules:** Control trace collection
+
+### CloudWatch Advanced
+- **Custom Metrics:** Application-specific metrics
+- **Composite Alarms:** Multiple condition alarms
+- **Insights:** Log analysis and querying
+- **Synthetics:** Website and API monitoring
+
+### AWS Config Advanced
+- **Configuration Items:** Resource configuration history
+- **Rules:** Compliance evaluation
+- **Conformance Packs:** Pre-built compliance templates
+- **Multi-Account Management:** Organization-wide compliance
+
+---
+
+## Security Advanced Topics
+
+### AWS Secrets Manager
+- **Secret Rotation:** Automated credential rotation
+- **Cross-Region Replication:** Disaster recovery
+- **Fine-Grained Access:** Resource-based policies
+- **Integration:** Native application integration
+
+### AWS Certificate Manager
+- **SSL/TLS Certificates:** Free certificates for AWS services
+- **Auto-Renewal:** Automatic certificate renewal
+- **Domain Validation:** DNS or email validation
+- **Private CA:** Private certificate authority
+
+### AWS Security Hub
+- **Security Posture:** Centralized security findings
+- **Compliance Standards:** CIS, AWS Foundational, PCI DSS
+- **Custom Insights:** Security metric tracking
+- **Integration:** Third-party security tools
+
+### AWS Identity Center (SSO)
+- **Single Sign-On:** Centralized access management
+- **SAML Integration:** Enterprise identity providers
+- **Permission Sets:** Standardized access policies
+- **Multi-Account Access:** Simplified account switching
+
+---
+
+## Cost Optimization Advanced
+
+### AWS Cost Anomaly Detection
+- **Machine Learning:** Automated cost anomaly detection
+- **Custom Monitors:** Specific service or account monitoring
+- **Alerts:** Email and SNS notifications
+- **Root Cause Analysis:** Detailed cost breakdown
+
+### AWS Compute Optimizer
+- **Right-Sizing Recommendations:** EC2, EBS, Lambda
+- **Machine Learning Analysis:** Historical utilization patterns
+- **Performance Risk:** Impact assessment
+- **Cost Savings:** Potential savings estimation
+
+### Reserved Instance Management
+- **Convertible RIs:** Change instance family
+- **Scheduled RIs:** Predictable recurring capacity
+- **RI Marketplace:** Buy and sell RIs
+- **Capacity Reservations:** On-demand capacity guarantee
+
+---
+
+## Exam-Specific Topics
+
+### Common Scenarios
+- **Database Migration:** DMS strategies and considerations
+- **Hybrid Connectivity:** Direct Connect vs VPN
+- **Disaster Recovery:** RTO/RPO requirements and solutions
+- **High Availability:** Multi-AZ vs Multi-Region designs
+- **Cost Optimization:** Right-sizing and purchasing options
+
+### Service Limits and Quotas
+- **Default Limits:** Know common service limits
+- **Soft Limits:** Can be increased via support
+- **Hard Limits:** Cannot be changed
+- **Monitoring:** CloudWatch and Service Quotas
+
+### Anti-Patterns to Avoid
+- **Single Points of Failure:** Avoid single AZ deployments
+- **Tight Coupling:** Design loosely coupled systems
+- **Manual Processes:** Automate operational tasks
+- **Overprovisioning:** Right-size resources for cost efficiency
+
+---
+
+## Real-World Architecture Examples
+
+### E-commerce Platform
+```
+Internet Gateway -> ALB -> Auto Scaling Group (EC2)
+                         -> RDS Multi-AZ
+                         -> ElastiCache
+                         -> S3 (static content)
+                         -> CloudFront (CDN)
+```
+
+### Microservices Architecture
+```
+API Gateway -> Lambda Functions -> DynamoDB
+           -> SQS -> Lambda -> RDS
+           -> SNS (notifications)
+           -> Step Functions (orchestration)
+```
+
+### Data Lake Architecture
+```
+S3 (raw data) -> Glue (ETL) -> S3 (processed)
+              -> Athena (queries)
+              -> QuickSight (visualization)
+              -> EMR (big data processing)
+```
+
+### Serverless Web Application
+```
+Route 53 -> CloudFront -> S3 (static hosting)
+                       -> API Gateway -> Lambda
+                                      -> DynamoDB
+                                      -> Cognito (auth)
+```
+
+---
