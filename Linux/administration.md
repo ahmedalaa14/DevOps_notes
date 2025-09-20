@@ -121,6 +121,7 @@ Dir-------------------- Dir ------------------- Dir
 [ls] --------------- [add|delete]------------ [cd | ls -l]
 
 
+
 To change the ownership of Dir 
 > chown user:group Dir  ....................... change the user & group
 
