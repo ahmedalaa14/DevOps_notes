@@ -15,7 +15,6 @@ fi
 
 action="$1"
 
-
 case "$action" in
   start)
     echo "Starting service";;
