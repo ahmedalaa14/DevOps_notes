@@ -704,7 +704,6 @@ _____
 ![[Pasted image 20230326152637.png]]
 
 
-
 Note :
 >	The names of (sda, sdb, hda, vda) named by kernel but when we boot up our machine
 >	grup loaded before kernel so the first disk shown by grub is hd0 and the second hd1,...etc 
