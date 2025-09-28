@@ -472,3 +472,96 @@ Multicast: 224.0.0.0/4
 - Speedtest.net for bandwidth testing
 - whatsmyip.com for public IP checking
 
+---
+
+## VLAN (Virtual Local Area Network)
+
+A VLAN is a logical grouping of network devices that appear to be on the same LAN regardless of their physical location. VLANs allow network administrators to segment networks without requiring a separate physical infrastructure.
+
+### Key Benefits of VLANs:
+1. **Security**
+   - Isolate sensitive systems
+   - Control broadcast traffic
+   - Reduce security vulnerabilities
+
+2. **Performance**
+   - Reduce broadcast domains
+   - Better bandwidth utilization
+   - Lower latency for internal VLAN traffic
+
+3. **Management**
+   - Logical grouping by function/department
+   - Easier network administration
+   - Simplified project/application isolation
+
+### VLAN Types:
+1. **Port-based VLAN**
+   - Assigns ports to specific VLANs
+   - Most common and simple implementation
+
+2. **Protocol-based VLAN**
+   - Groups based on protocol type
+   - Example: Separate VLANs for IPv4 and IPv6
+
+3. **MAC-based VLAN**
+   - Groups based on MAC addresses
+   - Useful for device-specific segregation
+
+### VLAN Trunking
+- Allows multiple VLANs to share a single physical link
+- Uses 802.1Q tagging to identify VLAN membership
+- Essential for inter-switch VLAN communication
+
+## NAT (Network Address Translation)
+
+NAT is a process of modifying network address information in packet headers while in transit across a routing device. It's primarily used to enable private networks to communicate with the internet while using a limited number of public IP addresses.
+
+### Types of NAT:
+
+1. **Static NAT**
+   - One-to-one mapping between private and public IP
+   - Each internal IP has a dedicated public IP
+   - Used for servers that need consistent external access
+   ```
+   Internal IP: 192.168.1.10 ↔ Public IP: 203.0.113.5 (fixed)
+   ```
+
+2. **Dynamic NAT**
+   - Many-to-many mapping from a pool of IPs
+   - Internal IPs are mapped to first available public IP
+   - Used when you have multiple public IPs but fewer than internal hosts
+   ```
+   Internal IPs → Pool of Public IPs [203.0.113.1 - 203.0.113.10]
+   ```
+
+3. **PAT (Port Address Translation) / NAT Overload**
+   - Many-to-one mapping using ports
+   - Most common type used in home/office routers
+   - Multiple internal IPs share a single public IP
+   ```
+   192.168.1.10:1234 → 203.0.113.1:5678
+   192.168.1.11:1234 → 203.0.113.1:5679
+   ```
+
+### NAT Advantages:
+1. **Conservation of public IPv4 addresses**
+2. **Enhanced security by hiding internal network structure**
+3. **Flexibility in changing internal network without external impact**
+
+### NAT Disadvantages:
+1. **Added latency due to translation overhead**
+2. **Complications with certain protocols (like VoIP)**
+3. **End-to-end connectivity issues**
+
+### Common NAT Use Cases:
+1. **Home/Office Networks**
+   - Single public IP for multiple devices
+   
+2. **Multi-site Organizations**
+   - Prevent IP conflicts between merged networks
+   
+3. **Cloud Migrations**
+   - Resolve IP conflicts between on-prem and cloud
+
+---
+
