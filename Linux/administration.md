@@ -216,6 +216,7 @@ chmod 755 file1 = chmod u+rwx,go=rx file1
   - Cannot link to directories (to prevent loops) and cannot span different filesystems.
   - Created with: `ln target link_name`
 
+
 > **Note:**  
 > - Use `ls -li` to see inode numbers and distinguish between hard and soft links.  
 > - The number of hard links to a file is shown in the link count column of `ls -l`.
