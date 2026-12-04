@@ -110,7 +110,8 @@ main() {
                 ;;
         esac
     done
-
+    
+    
     # --- Input Validation ---
     if [[ -z "$server_file" || -z "$remote_user" ]]; then
         log_error "Missing required arguments."
