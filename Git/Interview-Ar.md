@@ -1,9 +1,13 @@
 # أسئلة مقابلات Git
 
+> تمت كتابة الإجابات بالعربية، مع إبقاء أوامر Git والمصطلحات التقنية بالاسم الإنجليزي المعتاد.
+
+<div dir="rtl" markdown="1">
+
 ## الأسئلة الأساسية
 
 ### 1. ما هو Git؟
-Git هو نظام تحكم في الإصدارات موزع لتتبع تغييرات الملفات وتنسيق العمل بين عدة مطورين. يحتوي كل نسخة مستقلة على كامل تاريخ المستودع.
+Git هو نظام موزع للتحكم في الإصدارات، يُستخدم لتتبع تغييرات الملفات والتنسيق بين المطورين. يحتوي كل نسخ على تاريخ المشروع كاملًا.
 
 ### 2. ما الفرق بين Git وGitHub؟
 Git هو نظام إدارة الإصدارات، بينما GitHub منصة استضافة لمستودعات Git توفر مراجعات الكود، وPull Requests، والمسائل، وGitHub Actions وغيرها من أدوات التعاون.
@@ -76,7 +80,7 @@ git commit --amend
 يقوم `apply` باستعادة stash مع الاحتفاظ به في القائمة، بينما `pop` يستعيده ويحذفه عند نجاح العملية.
 
 ### 23. ما هو Tag وأنواعه؟
-الـtag اسم مرجعي يشير إلى commit. الـlightweight tag مجرد مرجع، أما annotated tag فهو كائن Git يحتوي بيانات ووصفًا.
+الـtag هو اسم مرجعي يشير إلى commit. الـlightweight tag مجرد مرجع، أما الـannotated tag فهو كائن Git يحتوي على بيانات المؤلف والتاريخ والرسالة.
 
 ### 24. ما هو `git cherry-pick`؟
 تطبيق تغييرات commit محدد أو عدة commits على الفرع الحالي.
@@ -158,7 +162,7 @@ git branch recovered-branch <commit-sha>
 وضع force push آمن نسبيًا يرفض الرفع إذا تغير الفرع البعيد عما كان معروفًا في جهازك منذ آخر fetch.
 
 ### 46. ما هو Git Object؟
-Git يخزن data ككائنات: blobs وtrees وcommits وtagsannotated، ولكل كائن رمز hash.
+Git يخزن البيانات ككائنات: Blobs وTrees وCommits وAnnotated Tags، ولكل كائن رمز Hash.
 
 ### 47. ما الفرق بين Blob وTree وCommit؟
 - Blob: بيانات الملف.
@@ -245,4 +249,6 @@ git check-ignore -v <file>
 7. عدّل آخر commit.
 8. ألغي commit تم رفعه.
 9. استخدم `git reflog` لإيجاد commit تم استرجاعه بعد reset.
-10. ادمج عدة commits بواسطة interactive rebase.
+10. ادمج عدة commits بواسطة Interactive Rebase.
+
+</div>
