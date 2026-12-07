@@ -1,5 +1,5 @@
 # Network Concepts - Interview & Revision Guide
-
+ > A useful content for network concectps https://www.youtube.com/watch?v=ejzVUectnc4
 ## Table of Contents
 1. [OSI Model](#osi-model)
 2. [TCP/IP Model](#tcpip-model)
