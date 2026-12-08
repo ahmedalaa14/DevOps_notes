@@ -1,0 +1,9 @@
+{
+  "name": "project1-node-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A sample Node.js application for Docker",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
