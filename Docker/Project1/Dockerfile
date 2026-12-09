@@ -10,6 +10,7 @@ COPY --chown=node:node server.js ./
 
 USER node
 
-EXPOSE 3000
+ENV PORT=3000
+EXPOSE ${PORT}
 
 CMD ["npm", "run", "dev"]
