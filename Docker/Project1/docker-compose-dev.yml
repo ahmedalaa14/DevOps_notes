@@ -1,5 +1,5 @@
 services:
- node-app:
+  node-app:
     container_name: express-node-app
     build:
       context: .
@@ -10,4 +10,22 @@ services:
       - .:/app
       - /app/node_modules
     environment:
-      - NODE_ENV=development 
+      NODE_ENV: development
+      MONGODB_URI: mongodb://mongodb:27017/project1
+      MONGODB_DB: project1
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  mongodb:
+    image: mongo:8
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongodb_data:
